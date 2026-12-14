@@ -1,4 +1,8 @@
-# 0.3.1
+# Changelog
+
+## 0.3.6 (2026-12-15)
+
+- Support DSH 0.3.0-rc.2 source Web and declare the Workspace Controller client dependency. Keep the existing path rules and expose editable settings through the NAS workspaces section.
 
 ## 0.3.5 (2026-10-07)
 

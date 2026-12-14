@@ -1,6 +1,6 @@
 # dsh-nas-workspace-support
 
-This release requires DSH 0.2.1-alpha.1 or a compatible 0.2 release. See [compatibility details](docs/dsh-0.2-compatibility.md).
+This release supports DSH 0.3.0-rc.2 source Web and retains the existing DSH 0.2 peer ranges. See [compatibility details](docs/dsh-0.2-compatibility.md).
 
 为 NAS 工作区提供可配置的路径映射与打开行为。
 
@@ -16,7 +16,7 @@ pnpm dsh plugin --profile web add github:vb2250158/dsh-nas-workspace-support#<co
 
 ## 配置
 
-插件配置保存在 DSH profile 的 `cordis.patch.yml`。多电脑同步仓库只保存仓库地址、固定提交、启停状态和配置，不保存本仓库源码。
+在 DSH 的「设置 → NAS 工作区」中修改路径映射和本机插件源码根目录，也可以直接在插件详情中修改。保存后，新建工作区会使用更新后的映射。插件配置保存在 DSH profile 的 `cordis.patch.yml`。多电脑同步仓库只保存仓库地址、固定提交、启停状态和配置，不保存本仓库源码。
 
 ## 验证
 

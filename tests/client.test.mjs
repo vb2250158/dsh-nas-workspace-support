@@ -26,6 +26,7 @@ async function loadClientBundle() {
 function clientContext(value = settings) {
   const effects = []
   const opened = []
+  const sections = []
   const original = async input => { opened.push(input.path) }
   const configForms = {
     get() {
@@ -36,8 +37,10 @@ function clientContext(value = settings) {
     effect(callback) { const dispose = callback(); effects.push(dispose); return dispose },
     workspaces: { create: original },
     configForms,
+    locale: { register() { return () => {} }, bind() { return key => key } },
+    slots: { inject(_name, mount) { return mount() }, register(config) { sections.push(config); return () => {} } },
   }
-  return { ctx, effects, opened, original }
+  return { ctx, effects, opened, original, sections }
 }
 
 test('NAS browser module maps the current computer settings before opening', async () => {
@@ -46,7 +49,13 @@ test('NAS browser module maps the current computer settings before opening', asy
   client.apply(state.ctx)
   await state.ctx.workspaces.create({ path: '\\\\server\\projects\\plugins\\catalog.json' })
   await state.ctx.workspaces.create({ path: 'D:\\private\\dsh-plugins\\README.md' })
-  assert.deepEqual(client.inject, ['configForms', 'workspaces'])
+  assert.deepEqual(client.inject, ['configForms', 'workspaces', 'slots', 'locale'])
+  assert.equal(state.sections[0].name, 'settings.section')
+  assert.equal(state.sections[0].id, 'nas-workspace-support')
+  assert.equal(state.sections[1].name, 'plugins.bundle.config')
+  assert.equal(state.sections[1].key, 'dsh-nas-workspace-support')
+  assert.equal(state.sections[1].inject().nasForm, state.sections[0].inject().nasForm)
+  assert.equal(typeof state.sections[0].inject().nasForm.getSnapshot, 'function')
   assert.deepEqual(state.opened, ['X:\\projects\\plugins\\catalog.json', 'D:\\private\\dsh-plugins\\README.md'])
 })
 
