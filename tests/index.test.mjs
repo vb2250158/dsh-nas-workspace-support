@@ -39,6 +39,23 @@ test('states configured paths and the no-hardcoding rule in the prompt', () => {
   assert.match(nasWorkspacePrompt(), /No NAS path mappings are configured/)
 })
 
+test('allows user-named local-drive paths without a mapping while keeping UNC paths untouched', () => {
+  const prompt = nasWorkspacePrompt({ mappings: [], openPluginsRoot: '' })
+  assert.match(prompt, /paths the user names on this computer's local drives are used exactly as given/)
+  assert.match(prompt, /reading, merging, or migrating between local drives/)
+  assert.match(prompt, /Leave every UNC or NAS path unchanged/)
+  assert.match(prompt, /do not infer a mapping/)
+  assert.match(prompt, /do not guess a drive letter/)
+  assert.match(prompt, /ask the user to configure the NAS Support settings page only when such a path must be reached through a mapped drive/)
+  assert.match(prompt, /Keep paths outside configured mappings unchanged/)
+  assert.match(prompt, /Existing session history remains immutable/)
+  assert.doesNotMatch(prompt, /Leave paths unchanged and ask the user to configure the NAS Support settings page before assuming a mapping/)
+  // With no mapping configured, a local path and an unknown UNC path both pass through unmodified.
+  assert.equal(toVirtualNasPath('E:\\DigitalLife\\大肥鱼小视频', {}), 'E:\\DigitalLife\\大肥鱼小视频')
+  assert.equal(toVirtualNasPath('G:\\DigitalLife\\大肥鱼小视频', {}), 'G:\\DigitalLife\\大肥鱼小视频')
+  assert.equal(toVirtualNasPath('\\\\unknown-host\\share\\file.md', {}), '\\\\unknown-host\\share\\file.md')
+})
+
 test('registers computer-local settings and a dynamic public prompt section', () => {
   const sections = []
   const registrations = []

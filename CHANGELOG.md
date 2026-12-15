@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.7 (2026-12-15)
+
+- 无 NAS 路径映射时，说明本机盘符路径可直接按原样使用，UNC 路径保持不动，只在必须经映射盘访问时才提示配置。
+- Without NAS path mappings, say that local-drive paths named by the user are used as given, leave UNC paths untouched, and ask for the settings page only when a mapped drive is needed.
+
 ## 0.3.6 (2026-12-15)
 
 - Support DSH 0.3.0-rc.2 source Web and declare the Workspace Controller client dependency. Keep the existing path rules and expose editable settings through the NAS workspaces section.
