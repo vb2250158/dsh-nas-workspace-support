@@ -1,6 +1,6 @@
 # dsh-nas-workspace-support
 
-This release supports DSH 0.3.0-rc.2 source Web and retains the existing DSH 0.2 peer ranges. See [compatibility details](docs/dsh-0.2-compatibility.md).
+This release supports DSH 0.4.0-alpha.1 source Web and retains the existing DSH 0.2 peer ranges. See [compatibility details](docs/dsh-0.2-compatibility.md).
 
 为 NAS 工作区提供可配置的路径映射与打开行为。
 
