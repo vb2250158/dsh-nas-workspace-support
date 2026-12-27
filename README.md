@@ -1,6 +1,6 @@
 # dsh-nas-workspace-support
 
-This release supports DSH 0.4.0-alpha.2 source Web and retains the existing DSH 0.2 peer ranges. See [compatibility details](docs/dsh-0.2-compatibility.md).
+Version 0.3.10 supports DSH 0.4.0-alpha.2 source Web and retains the existing DSH 0.2 peer ranges. See [compatibility details](docs/dsh-0.2-compatibility.md).
 
 为 NAS 工作区提供可配置的路径映射与打开行为。
 
@@ -34,3 +34,5 @@ MIT
 The plugin list shows **NAS workspaces** in English and **NAS 工作区** in Chinese, following the DSH interface language. `locale/en.json` and `locale/zh.json` provide the title and description; `icon.svg` supplies self-contained artwork. The package exports and publishes these resources. The icon is adapted from Lucide; see [ICON_LICENSE.txt](ICON_LICENSE.txt).
 
 The icon uses a centered 36 × 36 viewBox to leave more space around the artwork inside the plugin icon frame.
+
+> 0.3.11 的兼容目标为 DSH 0.4.0-rc.1（上游 a27af8b2726eccfcbdbffc1c79b5100248bb81bc）；测试与部署结果待单独确认。
